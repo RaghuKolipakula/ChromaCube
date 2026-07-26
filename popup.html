@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChromaCube</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- The actual game canvas -->
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+        <!-- Glassmorphism Main Menu Overlay -->
+        <div id="main-menu" class="overlay active">
+            <h1 class="neon-text title">CHROMA<span class="highlight">CUBE</span></h1>
+            <div class="stats-row">
+                <div class="stat-box">HIGH SCORE<br><span id="menu-highscore">0</span></div>
+                <div class="stat-box">DATA CUBES<br><span id="menu-datacubes">0</span></div>
+            </div>
+            <button id="btn-play" class="neon-btn">PLAY</button>
+            <button id="btn-shop" class="neon-btn outline">SHOP</button>
+            <button id="btn-options" class="neon-btn outline">OPTIONS</button>
+        </div>
+
+        <!-- Glassmorphism Game Over Overlay -->
+        <div id="game-over-menu" class="overlay">
+            <h1 class="neon-text title error">SYSTEM FAILURE</h1>
+            <div class="stats-row">
+                <div class="stat-box">SCORE<br><span id="go-score">0</span></div>
+                <div class="stat-box">DATA CUBES<br><span id="go-datacubes">+0</span></div>
+            </div>
+            <p id="new-highscore-msg" class="hidden">NEW RECORD!</p>
+            <button id="btn-restart" class="neon-btn">RETRY</button>
+            <button id="btn-menu" class="neon-btn outline">MAIN MENU</button>
+        </div>
+
+        <!-- Shop Overlay -->
+        <div id="shop-menu" class="overlay">
+            <h2 class="neon-text">EQUIPMENT</h2>
+            <div class="shop-grid" id="shop-items">
+                <!-- Shop items injected via JS -->
+            </div>
+            <button id="btn-shop-back" class="neon-btn">BACK</button>
+        </div>
+        
+        <!-- HUD during gameplay -->
+        <div id="hud" class="hidden">
+            <div class="hud-score">SCORE: <span id="hud-score-val">0</span></div>
+            <div class="hud-cubes">CUBES: <span id="hud-cubes-val">0</span></div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+    <script src="shop.js"></script>
+</body>
+</html>
