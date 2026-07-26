@@ -11,6 +11,8 @@ const btnRestart = document.getElementById('btn-restart');
 const btnMenu = document.getElementById('btn-menu');
 const btnShop = document.getElementById('btn-shop');
 const btnShopBack = document.getElementById('btn-shop-back');
+const bgm = document.getElementById('bgm');
+bgm.volume = 0.5;
 
 // Game State
 let gameState = 'MENU'; // MENU, PLAYING, GAMEOVER
@@ -171,12 +173,15 @@ function startGame() {
     mainMenu.classList.remove('active');
     gameOverMenu.classList.remove('active');
     hud.classList.remove('hidden');
+    bgm.play().catch(e => console.log("Audio play blocked", e));
     animate();
 }
 
 function gameOver() {
     gameState = 'GAMEOVER';
     hud.classList.add('hidden');
+    bgm.pause();
+    bgm.currentTime = 0;
     createParticles(player.x + player.size/2, player.y + player.size/2, 30, SKINS[currentSkin].color);
     
     // Draw one last frame with explosion
